@@ -12,6 +12,9 @@ Built with TypeScript, Vite, and a Canvas2D renderer over an original, dependenc
 fixed-timestep engine. No copyrighted assets, level data or names from the genre's
 ancestors are used; the in-product name is **Walking Phoebe**.
 
+## Play
+You can play for free [here](https://walking-phoebe-597d4.web.app/)
+
 ## Features
 
 - **Seven-day campaign** — Monday through Sunday (`DAY_FULL`), each a longer, denser
