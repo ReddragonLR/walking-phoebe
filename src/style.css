@@ -1,0 +1,435 @@
+:root {
+  --ink: #2d2a26;
+  --cream: #fbf3e3;
+  --sky-1: #aee3f2;
+  --sky-2: #cdeedd;
+  --grass: #3c6b34;
+  --grass-2: #4a7d40;
+  --tan: #cf8a44;
+  --tan-dk: #a96a2c;
+  --green: #3aa856;
+  --green-dk: #2e8c47;
+  --red: #d6493f;
+  --red-dk: #a83a32;
+  --font-display: 'Bungee', sans-serif;
+  --font-body: 'Fredoka', system-ui, sans-serif;
+  --font-note: 'Caveat', cursive;
+  --shadow-pop: 0 4px 0 rgba(0, 0, 0, 0.28);
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: linear-gradient(var(--sky-1), var(--sky-2));
+  height: 100vh;
+  overflow: hidden;
+}
+
+#app {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100vh;
+}
+
+/* ── Top bar ─────────────────────────────────────────── */
+.topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 8px 16px 12px;
+  background: var(--grass);
+  color: var(--cream);
+  border-bottom: 3px solid rgba(0, 0, 0, 0.28);
+}
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.4px;
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.32);
+  white-space: nowrap;
+}
+.day-pill {
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.18);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.scores {
+  display: flex;
+  gap: 16px;
+  font-size: 0.95rem;
+}
+.scores b {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: #ffe9b0;
+}
+.score-best b {
+  color: #fff;
+}
+.stat-strip {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+  font-size: 1.05rem;
+}
+.stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: rgba(0, 0, 0, 0.16);
+  border-radius: 8px;
+  padding: 2px 8px;
+}
+.stat b {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+}
+.stat.bags.low {
+  background: var(--red);
+  animation: blink 0.7s steps(2) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.55;
+  }
+}
+.topbar .actions {
+  display: flex;
+  gap: 6px;
+}
+.progress-wrap {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 5px;
+  background: rgba(0, 0, 0, 0.22);
+}
+.progress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ffe9b0, var(--tan));
+  transition: width 0.12s linear;
+}
+
+/* ── Buttons ─────────────────────────────────────────── */
+button {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--cream);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 7px 14px;
+  cursor: pointer;
+  box-shadow: var(--shadow-pop);
+  transition:
+    transform 70ms ease,
+    box-shadow 70ms ease,
+    background 120ms ease;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+button:hover {
+  background: #fffaf0;
+}
+button:active,
+button.pressed {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+}
+button:focus-visible {
+  outline: 3px solid var(--tan);
+  outline-offset: 2px;
+}
+button.primary {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  padding: 10px 22px;
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green-dk);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.28);
+}
+button.primary:hover {
+  background: #45b863;
+}
+button.ghosted {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--cream);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: none;
+}
+button.ghosted:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ── Stage / canvas ──────────────────────────────────── */
+.stage {
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  min-height: 0;
+}
+.canvas-wrap {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 640 / 920;
+  max-width: 100%;
+  border: 4px solid var(--ink);
+  border-radius: 14px;
+  box-shadow:
+    0 8px 0 rgba(0, 0, 0, 0.3),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+  background: #6fae54;
+}
+canvas#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+canvas#game-canvas:focus-visible {
+  outline: none;
+}
+
+/* ── Bottom bar (touch controls) ─────────────────────── */
+.bottombar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--grass);
+  border-top: 3px solid rgba(0, 0, 0, 0.28);
+}
+.pad-left,
+.pad-right {
+  display: flex;
+  gap: 8px;
+}
+button.pad {
+  width: 52px;
+  height: 48px;
+  font-size: 1.2rem;
+  padding: 0;
+}
+button.throw {
+  height: 48px;
+  font-size: 1rem;
+  background: var(--green);
+  color: #fff;
+  border-color: var(--green-dk);
+  font-weight: 700;
+}
+button.throw:hover {
+  background: #45b863;
+}
+.run-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--cream);
+  font-size: 0.9rem;
+  min-width: 92px;
+  justify-content: center;
+}
+.run-status .dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #cfd8c9;
+  border: 2px solid rgba(0, 0, 0, 0.32);
+}
+.run-status[data-state='playing'] .dot {
+  background: #ffe9b0;
+  animation: pulse 0.9s ease-in-out infinite;
+}
+.run-status[data-state='gameOver'] .dot {
+  background: var(--red);
+}
+.run-status[data-state='won'] .dot {
+  background: #ffe9b0;
+}
+@keyframes pulse {
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+/* ── Modals ──────────────────────────────────────────── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 40, 24, 0.5);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  padding: 16px;
+}
+.modal {
+  background: var(--cream);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.35);
+  padding: 22px 26px;
+  max-width: 440px;
+  width: calc(100vw - 40px);
+  text-align: center;
+  animation: modal-in 240ms cubic-bezier(0.2, 1.4, 0.5, 1);
+}
+.modal h2 {
+  font-family: var(--font-display);
+  margin: 0 0 10px;
+  font-size: 1.45rem;
+  color: var(--grass);
+}
+.modal p {
+  margin: 6px 0 14px;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.modal .modal-lede {
+  font-size: 1rem;
+}
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.howto {
+  list-style: none;
+  text-align: left;
+  margin: 10px auto 14px;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+  max-width: 340px;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+.howto b {
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+}
+.modal-hi {
+  font-family: var(--font-note);
+  font-size: 1.35rem;
+  color: var(--tan-dk);
+  margin: 0;
+}
+.scorecard {
+  text-align: left;
+  margin: 10px auto 16px;
+  max-width: 320px;
+  font-size: 0.98rem;
+}
+.scorecard .row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 2px;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.16);
+}
+.scorecard .row span:last-child {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+}
+.scorecard .perfect {
+  color: var(--green-dk);
+}
+.scorecard .total {
+  border-bottom: 2px solid var(--ink);
+  font-weight: 600;
+}
+.scorecard .grand {
+  border: none;
+  margin-top: 4px;
+  font-size: 1.1rem;
+  color: var(--tan-dk);
+}
+.scorecard .grand span:last-child {
+  font-size: 1.1rem;
+}
+@keyframes modal-in {
+  from {
+    transform: translateY(18px) scale(0.92);
+    opacity: 0;
+  }
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 10px;
+  padding: 9px 18px;
+  font-size: 0.95rem;
+  z-index: 60;
+  animation: toast-in 180ms ease;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px);
+  }
+}
+
+@media (max-width: 560px) {
+  .brand {
+    font-size: 0.9rem;
+  }
+  .scores {
+    font-size: 0.85rem;
+  }
+  button.pad {
+    width: 44px;
+  }
+  .run-status {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* The low-ammo warning is gameplay feedback, not decoration: with motion off,
+     keep it perceivable without relying on the blink or colour alone. */
+  .stat.bags.low {
+    outline: 3px solid #fff;
+    outline-offset: 1px;
+    font-weight: 700;
+  }
+}
